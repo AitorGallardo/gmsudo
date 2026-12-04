@@ -57,7 +57,7 @@ export default function MDXImage({ caption, alt, ...props }: MDXImageProps) {
           {...props}
         />
       </div>
-      {caption && <sub className="pt-2 text-center">{caption}</sub>}
+      {caption && <span className="pt-2 text-center text-small leading-normal text-muted">{caption}</span>}
     </motion.a>
   );
 }

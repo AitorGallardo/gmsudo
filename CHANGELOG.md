@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Screenshot captions wrap cleanly on narrow screens.
+
 ### Changed
 
 - Refreshed the XSaved case study with Chrome and iPhone screenshots, the design decisions behind version 1.4, and direct links to the demo and both stores.
