@@ -40,6 +40,7 @@ export type Post = {
   };
 
   seo?: {
+    image?: string;
     title?: string;
     description?: string;
     keywords?: string[];

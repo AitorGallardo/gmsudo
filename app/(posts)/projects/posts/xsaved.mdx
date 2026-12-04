@@ -1,76 +1,73 @@
 ---
 title: "XSaved"
-summary: "A bookmark manager for X that lives in your browser — search, folders, notes and tags for everything you've saved. Live on the Chrome Web Store with 400+ users and a 4.3-star rating."
-tags: ["Chrome Extension", "Productivity", "Local-first", "X / Twitter"]
+summary: "How I built a local-first library for X bookmarks across Chrome and iPhone, from finding a half-remembered post to keeping rich notes in sync."
+tags: ["Chrome Extension", "iOS", "IndexedDB", "Product Engineering"]
 time:
   created: "2024-12-18T00:00:00.000Z"
-  updated: "2026-09-01T22:42:55.823Z"
+  updated: "2026-12-04T00:00:00.000Z"
 media:
   image: "/images/xsaved-icon.png"
 pagesite:
   url: "https://xsaved.com"
 hideOptions:
-  hideUpdated: true
+  hideUpdated: false
   hideReadingTime: true
 seo:
-  title: "XSaved — The bookmark manager X never built"
-  description: "A Chrome extension that turns your X bookmarks into a searchable, organized library — folders, notes, tags and one-click export. Live on the Chrome Web Store with 400+ users and a 4.3-star rating, built solo by Aitor Gallardo."
-  keywords: ["x bookmarks", "twitter bookmarks", "bookmark manager", "chrome extension", "local-first", "productivity"]
+  title: "XSaved — Building a bookmark library for Chrome and iPhone"
+  description: "Aitor Gallardo on designing and shipping XSaved solo: local search in Chrome, feedback that reshaped the library, and syncing research notes across devices."
+  image: "/images/xsaved-case-library.webp"
+  keywords: ["XSaved", "Chrome extension", "SwiftUI", "IndexedDB", "X bookmarks", "local-first"]
 ---
 
-<div className="mt-8 mb-2 flex items-center gap-4">
-  <img
-    src={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/xsaved-icon.png`}
-    alt="XSaved icon"
-    width={72}
-    height={72}
-    className="rounded-2xl"
-  />
-  <p className="m-0 font-medium">The bookmark manager X never built.</p>
+<div className="my-8">
+  <p className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Finding the post you remember saving</p>
+  <p className="mt-4 leading-relaxed">Sometimes all you remember is who posted a clip, or that you saved it last month. I built XSaved around those clues. It started as a Chrome extension inside X and grew into a library you can also carry on your iPhone.</p>
+  <p className="text-sm text-muted">Solo design and engineering · Chrome and iOS · Since December 2024</p>
 </div>
 
 <Image
-  src={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/xsaved-hero.webp`}
-  alt="XSaved open inside X — the bookmark library as a searchable grid with folders, tags and notes"
+  src={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/xsaved-case-library.webp`}
+  width={1440} height={800} priority
+  alt="The Unfiled grid in Chrome alongside the native iPhone bookmark library."
+  caption="The desktop grid leaves room to compare posts. On iPhone, the media leads."
 />
 
-If you've ever bookmarked a post on X and never found it again, you already know the problem: X keeps your bookmarks as one endless list with no real search. XSaved is the fix — a Chrome extension that turns that list into a library you can actually use, right inside X.
+[Explore the interactive Chrome demo](https://xsaved.com/#demo)
 
-I designed, built and shipped it solo. It's live on the [Chrome Web Store](https://chromewebstore.google.com/detail/xsaved/nefnhjnjkpimffifpbpdogjoglpjihdn) with 400+ users, a 4.3-star rating and a growing base of paying subscribers, and it's the desktop half of a product that now continues on the [iPhone](/projects/xsaved-ios).
+## Search from a fragment
 
-# Find anything in seconds
+In the demo, typing “rocket launch” and choosing Videos narrows a library of 3,211 saves to three results. If that search is part of an ongoing project, you can save it as a smart folder. The next matching video lands there automatically.
 
 <Image
-  src={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/xsaved-chrome.webp`}
-  alt="The XSaved library grouped into folders, with search, filters and sorting across almost two thousand bookmarks"
+  src={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/xsaved-case-search.webp`}
+  width={653} height={597} className="!max-h-[22rem] !object-contain bg-black"
+  alt="Power Search with rocket launch entered, Videos selected, and three matching bookmarks."
+  caption="Media, author and saved date can all narrow the same query."
 />
 
-Type a word, an `@author` or a `#tag` and the whole library narrows as you type. Filter to photos, videos or links, sort by date, or open an author and see everything you've ever saved from them. It stays instant at two thousand bookmarks and at twenty thousand.
+I kept the Chrome search path local. The extension imports posts into IndexedDB through Dexie, so typing and filtering don't need a server round trip. The distinction between a post's date and the day you bookmarked it matters here. A clip from years ago can still be something you saved last Tuesday.
 
-# Organize it your way
+## What changed after people used it
 
-Folders without paying for X Premium — and a post can live in more than one. Add a private note to anything worth a second look, tag freely, and select a hundred posts at once to move them in one go. Your X folders come along for the ride, in the order you left them.
+One person described keeping TV production clips by episode, cast member and filming period. Filing a clip once was only part of the job. They needed to come back through several different routes. Another asked for a way to find posts they hadn't tagged and to browse an author's work in one place.
 
-# Yours to keep
+In version 1.4, selecting an author opens a page of their saved posts, with search scoped to that person. Untagged gives unfinished filing its own queue. For a bigger backlog, Sift shows one post at a time with keyboard actions to file, archive or move on. Undo keeps a quick decision reversible.
 
-Everything is stored in your browser first, before anything else. Export the entire library to JSON, CSV or HTML in one click — it's never trapped inside a platform, this one included. No account is needed to use it.
+<Image
+  src={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/xsaved-case-sift.webp`}
+  width={1280} height={800}
+  alt="Sift reviewing a snow leopard video from Unfiled, with the remaining count and keyboard actions visible."
+  caption="Sift takes the same snow leopard clip from the opening grid and puts one filing decision on screen."
+/>
 
-# One library, every device
+## What travels between devices
 
-Turn on sync and your folders, notes and tags stay in step between Chrome and the iPhone app. Sign-in is a passkey — Face ID or Touch ID, no password to remember — and the extension keeps working offline, reconciling edits when you're back. Sync is a choice, never a requirement.
+The iPhone app imports directly from X and keeps its own local library. Optional sync connects it to Chrome through a Cloudflare Workers backend and Postgres on Neon. That made smart folders an interesting design problem. The search rule belongs to the account, so changing its name carries across devices. The count of new matches belongs to the device where you last opened it.
 
-# How it's built
+Rich notes pose a different problem. The text and formatting can arrive before an attached picture is available locally. The note keeps the picture's place while it loads, so editing on another device preserves the attachment. Once downloaded, the picture is available offline.
 
-A Manifest V3 extension in React and TypeScript, injected into X itself so the library opens where your bookmarks already are. Bookmarks live in IndexedDB; the search engine is a four-pass matcher with BM25 scoring, tuned against a real library so results feel instant at any size. The optional sync backend uses passkey (WebAuthn) authentication and settles bulk edits with last-write-wins, so reorganizing a lot at once stays fast and predictable. X keeps moving its bookmarks around — most recently into a new History page — and the extension has tracked every change, with a public [changelog](https://xsaved.com/changelog) running from v0.45 to v0.98 this year alone.
+## Using the research
 
-The same library also powers the lab work: [xsaved-rag](https://github.com/AitorGallardo/xsaved-rag), a hybrid keyword-and-vector search kept honest by an eval harness, and [xsaved-mcp](https://github.com/AitorGallardo/xsaved-mcp), which exposes your bookmarks as tools for Claude and other agents.
+A folder can leave XSaved as Markdown, HTML, CSV or JSON. You can also send a selection to an AI assistant with a question. Open a cited post from the answer and the extension brings back its media, folders and note. That last step matters when you want to check what the author actually said.
 
-# Also on iPhone
-
-XSaved for iPhone imports your bookmarks straight from X on the phone — no desktop or extension required — and shares this same sync layer. It's launching soon on the App Store.
-
-<p className="mt-3"><a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/projects/xsaved-ios`} className="underline decoration-gray-a4 underline-offset-2">More about XSaved for iPhone →</a> <span className="text-muted">· there's also an earlier native <a href={`${process.env.NEXT_PUBLIC_BASE_PATH}/projects/xsaved-mac`} className="underline decoration-gray-a4 underline-offset-2">Mac companion</a>.</span></p>
-
-# Get it
-
-Free on the [Chrome Web Store](https://chromewebstore.google.com/detail/xsaved/nefnhjnjkpimffifpbpdogjoglpjihdn). Install it, open your bookmarks on X, and the library fills in on its own. Everything else lives at [xsaved.com](https://xsaved.com).
+[Get XSaved for Chrome](https://chromewebstore.google.com/detail/xsaved/nefnhjnjkpimffifpbpdogjoglpjihdn) · [Get the iPhone app](https://apps.apple.com/app/xsaved/id6792602124) · [Release notes](https://xsaved.com/changelog)

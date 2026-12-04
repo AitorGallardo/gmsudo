@@ -1,10 +1,10 @@
 ---
 title: "XSaved for iPhone"
-summary: "Your X bookmarks as a native iPhone library — imported straight from X, tidied with a swipe, searchable by meaning. Launching soon on the App Store."
+summary: "Your X bookmarks as a native iPhone library — imported straight from X, tidied with a swipe, searchable by meaning. Available on the App Store."
 tags: ["iOS", "SwiftUI", "On-device AI", "X / Twitter"]
 time:
   created: "2026-06-21T00:00:00.000Z"
-  updated: "2026-09-01T22:31:58.433Z"
+  updated: "2026-12-04T00:00:00.000Z"
 media:
   image: "/images/xsaved-ios-icon.png"
 pagesite:
@@ -36,7 +36,7 @@ seo:
 
 The [Chrome extension](/projects/xsaved) needs a desktop. The iPhone app needs nothing else: sign in to X inside the app and your bookmarks import right there on the phone — no extension, no computer, no X Premium. From there they stop being a list and become a library: a light, image-first feed, your folders as chips along the top, and search that keeps up with your thumbs.
 
-It's a native SwiftUI app built on iOS 26's new Liquid Glass design language, and it's about to launch on the App Store.
+It's a native SwiftUI app built on iOS 26's new Liquid Glass design language, and it's available on the [App Store](https://apps.apple.com/app/xsaved/id6792602124).
 
 # Tidy Up
 
@@ -67,14 +67,14 @@ Add a private note to any post so future-you knows why it was worth saving. Open
 
 # Local by default, synced by choice
 
-Everything lives on the phone. Turn on sync and the free Chrome extension shares the same folders, notes and tags — sign in once with a passkey and Face ID, no password. Or never turn it on; the app is complete on its own.
+Everything lives on the phone. Turn on sync and the free Chrome extension shares the same folders, notes and tags. Or never turn it on; the app is complete on its own.
 
 # How it's built
 
-Native SwiftUI targeting iOS 26 — the floating Liquid Glass tab bar and surfaces are the real system APIs, not imitations — with a plain model-view architecture on `@Observable` and bookmarks stored in SQLite. The import engine connects to X from an app-owned browser session on the device, so nothing about your account passes through a server. The AI is on-device too: Apple's Foundation Models write the cluster and author summaries, with no API keys and no data leaving the phone. Sync and search by meaning share the backend built for the extension.
+Native SwiftUI targeting iOS 26 — the floating Liquid Glass tab bar and surfaces are the real system APIs, not imitations — with a plain model-view architecture on `@Observable` and bookmarks stored in SQLite. The import engine connects to X from an app-owned browser session on the device, so nothing about your account passes through a server. The AI is on-device too: Apple's Foundation Models write the cluster and author summaries, with no API keys and no data leaving the phone. Search by meaning uses on-device embeddings. Optional library sync shares the backend built for the extension.
 
 The first version froze on a real library, so the library view was rebuilt around a masonry layout that re-measures and re-flows only the cards that actually changed — the difference between a demo and something you'd scroll every day.
 
-# Launching soon
+# Get XSaved for iPhone
 
-Join the launch list at [xsaved.com/launch-list](https://xsaved.com/launch-list) and see the full story at [ios.xsaved.com](https://ios.xsaved.com). The Chrome extension is [live today](https://chromewebstore.google.com/detail/xsaved/nefnhjnjkpimffifpbpdogjoglpjihdn).
+Download [XSaved on the App Store](https://apps.apple.com/app/xsaved/id6792602124) and see the full story at [ios.xsaved.com](https://ios.xsaved.com). The Chrome extension is [live today](https://chromewebstore.google.com/detail/xsaved/nefnhjnjkpimffifpbpdogjoglpjihdn).

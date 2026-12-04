@@ -32,14 +32,14 @@ const work = [
 const projects = [
   {
     title: "XSaved",
-    description: "Bookmark manager for X — live on the Chrome Web Store",
+    description: "Building a local-first bookmark library for Chrome and iPhone",
     pill: "chrome",
     icon: "/images/xsaved-icon.png",
     href: "/projects/xsaved",
   },
   {
     title: "XSaved for iPhone",
-    description: "Your X bookmarks, native on iPhone — launching soon",
+    description: "Search and organize your X bookmarks on iPhone",
     pill: "ios",
     icon: "/images/xsaved-ios-icon.png",
     href: "/projects/xsaved-ios",
@@ -148,8 +148,7 @@ export default function Home() {
         <a href="https://xsaved.com" className="underline decoration-gray-a6 underline-offset-2 transition-colors hover:decoration-gray-a10">
           XSaved
         </a>{" "}
-        solo: a local-first bookmark manager for X. The Chrome extension is live with 400+ users and a 4.3-star rating, and the native iPhone app is about to
-        launch — one sync layer behind both.
+        solo. It turns X bookmarks into a searchable library on Chrome and iPhone. I built both clients and the sync service that connects them.
       </p>
 
       <p className="mt-4" data-play-body>

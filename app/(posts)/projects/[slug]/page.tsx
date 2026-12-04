@@ -27,8 +27,13 @@ export function generateMetadata({ params }: PageProps) {
   // or LinkedIn fell back to the site-wide bio as its preview text.
   const description = post?.seo?.description ?? post?.summary ?? OpenGraph.description ?? undefined;
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+  const url = `${siteUrl}/${route}/${params.slug}`;
+  const images = post?.seo?.image ? { images: [`${siteUrl}${post.seo.image}`] } : {};
+
   return {
     ...OpenGraph,
+    alternates: { canonical: url },
     title,
     description,
     keywords: post?.seo?.keywords ?? OpenGraph.keywords,
@@ -36,10 +41,12 @@ export function generateMetadata({ params }: PageProps) {
       ...OpenGraph.openGraph,
       title,
       description,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/${route}/${params.slug}`,
+      url,
+      ...images,
     },
     twitter: {
       ...OpenGraph.twitter,
+      ...images,
       title,
       description,
     },

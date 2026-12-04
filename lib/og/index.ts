@@ -2,7 +2,7 @@ import type { Metadata } from "next/types";
 
 const title = "Aitor Gallardo — product engineer, full-stack & AI";
 const description =
-  "Aitor Gallardo (@gmsudo) takes products from idea to shipped — design, frontend, backend, native apps, and the AI in between. Building XSaved: a local-first bookmark manager for X, live on Chrome and coming to iPhone.";
+  "Aitor Gallardo (@gmsudo) takes products from idea to shipped — design, frontend, backend, native apps, and the AI in between. Building XSaved: a local-first bookmark manager for X, available on Chrome and iPhone.";
 
 // `basePath` (next.config.mjs) is automatically prepended by Next.js when it resolves
 // file-convention metadata routes (icon, opengraph-image) against `metadataBase`. Since
