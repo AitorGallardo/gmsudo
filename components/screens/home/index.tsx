@@ -1,3 +1,4 @@
+import { Link } from "next-view-transitions";
 import { Monogram } from "@/components/home/monogram";
 import { PaletteTrigger } from "@/components/home/palette-trigger";
 import { Row, Section } from "@/components/home/row";
@@ -8,7 +9,7 @@ const work = [
   {
     title: "Apartool",
     description: "Front-End Developer",
-    meta: "2023 — Now",
+    meta: "2023 — 2025",
     initials: "Ap",
     href: "https://apartool.com",
     external: true,
@@ -136,28 +137,25 @@ export default function Home() {
         <a href="https://x.com/gmsudo" className="text-muted underline decoration-gray-a6 underline-offset-2 transition-colors hover:text-foreground">
           @gmsudo
         </a>{" "}
-        <span className="text-muted">·</span> product engineer.
+        <span className="text-muted">·</span> software engineer in Brisbane.
       </p>
 
       <p className="mt-5" data-play-body>
-        Full-stack &amp; AI. I take products from idea to shipped — design, frontend, backend, native apps, and the AI in between.
+        I built XSaved to find things I&apos;d saved on X. I made the Chrome extension, the iPhone app and the sync service that keeps them in step.
+        Before that, I built accommodation search at Apartool.
       </p>
 
       <p className="mt-4" data-play-body>
-        Right now I&apos;m building{" "}
-        <a href="https://xsaved.com" className="underline decoration-gray-a6 underline-offset-2 transition-colors hover:decoration-gray-a10">
-          XSaved
-        </a>{" "}
-        solo. It turns X bookmarks into a searchable library on Chrome and iPhone. I built both clients and the sync service that connects them.
+        I&apos;m open to 3–6 month contracts in Brisbane.
       </p>
 
-      <p className="mt-4" data-play-body>
-        AI is moving faster than anything I&apos;ve seen, and I&apos;m having a great time keeping up — trying things the week they land, keeping what actually
-        works. The rest is taste: small details, fast interfaces, things that feel right. If that&apos;s your thing too,{" "}
-        <a href="https://x.com/gmsudo" className="underline decoration-gray-a6 underline-offset-2 transition-colors hover:decoration-gray-a10">
-          say hi
+      <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2" data-play-body>
+        <Link href="/projects/xsaved" className="underline decoration-gray-a6 underline-offset-2 transition-colors hover:decoration-gray-a10">
+          See how I built XSaved
+        </Link>
+        <a href="mailto:aitorgamu@gmail.com" className="underline decoration-gray-a6 underline-offset-2 transition-colors hover:decoration-gray-a10">
+          Email me
         </a>
-        .
       </p>
 
       <Socials />
